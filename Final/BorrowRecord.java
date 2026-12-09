@@ -1,7 +1,6 @@
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-/** One borrowing transaction. */
 public class BorrowRecord {
     private static int counter = 1000;
 
@@ -29,7 +28,7 @@ public class BorrowRecord {
         return !isReturned() && today.isAfter(dueDate);
     }
 
-    /** Marks the record as returned and computes the fine (if late). */
+    
     public void markReturned(LocalDate date) {
         this.returnDate = date;
         long daysLate = Math.max(0, ChronoUnit.DAYS.between(dueDate, date));
@@ -45,13 +44,11 @@ public class BorrowRecord {
     public LocalDate getReturnDate() { return returnDate; }
     public double getFine() { return fine; }
 
-    /** Fine that has built up so far for an unreturned, overdue item. */
     public double getAccruedFine(LocalDate today) {
         if (!isOverdue(today)) return 0;
         return ChronoUnit.DAYS.between(dueDate, today) * equipment.getFinePerDay() * quantity;
     }
 
-    /** Multi-line detailed description of this transaction. */
     public String getDetails(LocalDate today) {
         StringBuilder sb = new StringBuilder();
         sb.append("Record No.     : #").append(recordId).append("\n");
