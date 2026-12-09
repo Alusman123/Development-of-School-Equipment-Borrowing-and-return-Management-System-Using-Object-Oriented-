@@ -3,7 +3,6 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
-/** Console user interface. */
 public class Main {
     private static final Scanner in = new Scanner(System.in);
     private static final BorrowingService service = new BorrowingService();
